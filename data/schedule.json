@@ -91,9 +91,9 @@
       "date": "2026-05-31",
       "time": "11:00",
       "title": {
-        "es": "Festival Arte Classica — Elisabeth Köstler & Kerstin Feltz",
+        "es": "Festival Arte Classica",
         "en": "Festival Arte Classica",
-        "de": "Festival Arte Classica — Elisabeth Köstler & Kerstin Feltz"
+        "de": "Festival Arte Classica"
       },
       "venue": {
         "es": "Schloss Wildon",
@@ -111,9 +111,9 @@
         "de": "Österreich"
       },
       "program": {
-        "es": "Música de Schumann, Amy Beach y Elgar",
-        "en": "Music by Schumann, Amy Beach and Elgar",
-        "de": "Musik von Schumann, Amy Beach und Elgar"
+        "es": "Música de Schumann, Amy Beach y Elgar —  Con Elisabeth Köstler y Kerstin Feltz",
+        "en": "Music by Schumann, Amy Beach and Elgar  —  With Elisabeth Köstler and Kerstin Feltz",
+        "de": "Musik von Schumann, Amy Beach und Elgar — Mit Elisabeth Köstler & Kerstin Feltz"
       }
     },
     {
