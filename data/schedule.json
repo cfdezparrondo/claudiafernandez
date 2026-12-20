@@ -262,6 +262,35 @@
       }
     },
     {
+      "date": "2027-02-24",
+      "time": "19:30",
+      "title": {
+        "es": "Sustainability Basel",
+        "en": "Sustainability Basel",
+        "de": "Sustainability Basel"
+      },
+      "venue": {
+        "es": "Grosser Saal | Musik Akademie Basel",
+        "en": "Grosser Saal | Musik Akademie Basel",
+        "de": "Grosser Saal | Musik Akademie Basel"
+      },
+      "city": {
+        "es": "Basel",
+        "en": "Basel",
+        "de": "Basel"
+      },
+      "country": {
+        "es": "Suiza",
+        "en": "Switzerland",
+        "de": "Schweiz"
+      },
+      "program": {
+        "es": "Manuel de Falla",
+        "en": "Manuel de Falla",
+        "de": "Manuel de Falla"
+      }
+    },
+    {
       "date": "2027-03-17",
       "time": "",
       "title": {
