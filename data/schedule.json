@@ -289,6 +289,35 @@
         "en": "Music by Debussy, Toldrà, Falla, Granados and Lili Boulanger  —  With Ebenum Duo",
         "de": "Musik von Debussy, Toldrà, Falla, Granados und Lili Boulanger   —  Mit Ebenum Duo"
       }
+    },
+    {
+      "date": "2027-05-15",
+      "time": "19:00",
+      "title": {
+        "es": "Music Salon Erard",
+        "en": "Music Salon Erard",
+        "de": "Music Salon Erard"
+      },
+      "venue": {
+        "es": "Continental Parkhotel Lugano",
+        "en": "Continental Parkhotel Lugano",
+        "de": "Continental Parkhotel Lugano"
+      },
+      "city": {
+        "es": "Lugano",
+        "en": "Lugano",
+        "de": "Lugano"
+      },
+      "country": {
+        "es": "Suiza",
+        "en": "Switzerland",
+        "de": "Schweiz"
+      },
+      "program": {
+        "es": "Música de Juon, Debussy, Bacewicz, Janáček, Rózycki and Arensky  —  Con Javier Escrihuela Gandía",
+        "en": "Music by Juon, Debussy, Bacewicz, Janáček, Rózycki and Arensky  —  With Javier Escrihuela Gandía",
+        "de": "Musik von Juon, Debussy, Bacewicz, Janáček, Rózycki and Arensky  —  Mit Javier Escrihuela Gandía"
+      }
     }
   ]
 }
