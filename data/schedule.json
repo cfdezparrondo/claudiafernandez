@@ -233,30 +233,6 @@
       }
     },
     {
-      "date": "2026-12-30",
-      "time": "",
-      "title": {
-        "es": "teste es",
-        "en": "teste en",
-        "de": "teste de"
-      },
-      "venue": {
-        "es": "espanha",
-        "en": "Espanha",
-        "de": "espanha"
-      },
-      "city": {
-        "es": "",
-        "en": "",
-        "de": ""
-      },
-      "country": {
-        "es": "",
-        "en": "",
-        "de": ""
-      }
-    },
-    {
       "date": "",
       "time": "",
       "tba": true,
