@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Schedule</title>
+<style>
+:root{--bg:#f5f5f3;--card:#fff;--ink:#1c1c1c;--muted:#777;--line:#e3e3df;--danger:#b3261e;--tbc:#c77700;--ok:#2e7d32}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:1.5rem 1rem 5rem}
+h1{font-size:1.3rem;font-weight:400;margin:0 0 1.2rem}
+h2{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2rem 0 .6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2rem;margin-bottom:1rem}
+.card h2{margin:0 0 1rem;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:.72rem;font-weight:600;padding:.15rem .6rem;border-radius:99px;background:#eee;color:var(--muted)}
+.pill.ok{background:#e4f3e5;color:var(--ok)}
+label{display:block;font-size:.8rem;font-weight:600;margin:.9rem 0 0}
+label small{font-weight:400;color:var(--muted)}
+input,textarea{width:100%;margin-top:.3rem;padding:.6rem .7rem;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.toggle{display:flex;align-items:center;margin:0 0 .4rem;padding:.7rem;background:var(--bg);border-radius:8px;font-weight:400}
+.toggle input{width:auto;margin:0 .6rem 0 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.langtabs{display:flex;gap:.4rem;margin-top:1.4rem;border-bottom:1px solid var(--line)}
+.langtabs button{padding:.5rem 1rem;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.langtabs button.active{color:var(--ink);border-bottom-color:var(--ink)}
+.hint{font-size:.78rem;color:var(--muted);margin:.7rem 0 0}
+.actions{display:flex;gap:.6rem;margin-top:1.4rem}
+.btn{padding:.6rem 1.2rem;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:#fff;color:var(--danger);border-color:var(--line)}
+.btn.small{padding:.35rem .8rem;font-size:.8rem}
+.ev{display:flex;gap:1rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-bottom:.6rem}
+.ev.past{opacity:.6}
+.badge{min-width:56px;text-align:center;line-height:1.1}
+.badge b{display:block;font-size:1.4rem;font-weight:600}
+.badge span{font-size:.75rem;text-transform:uppercase;color:var(--muted)}
+.info{flex:1;min-width:0}
+.info .t{font-weight:600}
+.info .m{font-size:.82rem;color:var(--muted)}
+.tbc{font-size:.7rem;font-weight:600;color:var(--tbc);background:#fff3e0;padding:.1rem .5rem;border-radius:99px;margin-left:.4rem}
+.acts{display:flex;gap:.4rem}
+.empty{color:var(--muted)}
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:10px;transition:.2s;max-width:90%}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.bad{background:var(--danger)}
+@media(max-width:600px){.row{grid-template-columns:1fr}.ev{flex-wrap:wrap}.acts{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Claudia Fernández Parrondo · Schedule admin</h1>
+
+  <details class="card" id="conn" open>
+    <summary>Login <span id="status" class="pill">Locked</span></summary>
+    <form id="unlock">
+      <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+      <div class="actions"><button class="btn">Unlock</button></div>
+    </form>
+  </details>
+
+  <details class="card" id="setup" hidden open>
+    <summary>First-time setup</summary>
+    <label>GitHub token<input id="setupToken" type="password" placeholder="github_pat_..."></label>
+    <label>Choose a password <small>(long passphrase, 12+ characters)</small><input id="setupPw" type="password"></label>
+    <div class="actions"><button type="button" class="btn" id="setupBtn">Generate</button></div>
+    <label>Result <small>(copy this into <code>ENC</code> in the code)</small><textarea id="setupOut" rows="4" readonly></textarea></label>
+  </details>
+
+  <div class="card" id="formCard" hidden>
+    <h2 id="formTitle">Add concert</h2>
+    <form id="f">
+      <label class="toggle"><input type="checkbox" name="tba" id="tba">
+        Date to be announced&nbsp;<small>(only the year will be shown)</small></label>
+
+      <div class="row">
+        <label id="dateWrap">Date<input type="date" name="date" id="date" required></label>
+        <label id="yearWrap" hidden>Year<input type="number" name="year" id="year" min="2000" max="2100" step="1"></label>
+        <label>Time <small>(optional)</small><input type="time" name="time"></label>
+      </div>
+
+      <div class="langtabs" role="tablist">
+        <button type="button" class="active" data-lang="en">English</button>
+        <button type="button" data-lang="es">Español</button>
+        <button type="button" data-lang="de">Deutsch</button>
+      </div>
+      <p class="hint" id="langHint" hidden>Empty fields in Español / Deutsch are copied from English.</p>
+
+      <div class="lp" data-lang="en">
+        <label>Title <small>(required)</small><input name="title_en"></label>
+        <label>Venue <small>(required)</small><input name="venue_en"></label>
+        <div class="row">
+          <label>City<input name="city_en"></label>
+          <label>Country<input name="country_en"></label>
+        </div>
+        <label>Program <small>(optional)</small><textarea name="program_en" rows="3"></textarea></label>
+      </div>
+
+      <div class="lp" data-lang="es" hidden>
+        <label>Título<input name="title_es"></label>
+        <label>Lugar<input name="venue_es"></label>
+        <div class="row">
+          <label>Ciudad<input name="city_es"></label>
+          <label>País<input name="country_es"></label>
+        </div>
+        <label>Programa<textarea name="program_es" rows="3"></textarea></label>
+      </div>
+
+      <div class="lp" data-lang="de" hidden>
+        <label>Titel<input name="title_de"></label>
+        <label>Ort<input name="venue_de"></label>
+        <div class="row">
+          <label>Stadt<input name="city_de"></label>
+          <label>Land<input name="country_de"></label>
+        </div>
+        <label>Programm<textarea name="program_de" rows="3"></textarea></label>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="save">Save</button>
+        <button type="button" class="btn ghost" id="cancel" hidden>Cancel edit</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="list"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const API = 'https://api.github.com/repos/cfdezparrondo/claudiafernandez/contents/data/schedule.json';
+const LANGS = ['es', 'en', 'de'];      // same key order as schedule.json
+const FIELDS = ['title', 'venue', 'city', 'country', 'program'];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick = o => (o && (o.en || o.es || o.de)) || '';
+const hdr = () => ({ Authorization: `Bearer ${TOKEN}`, Accept: 'application/vnd.github+json' });
+const todayStr = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+// Ascending, like the existing file. Year-only (TBA) events sort at the end of their year.
+const sortKey = e => e.tba ? `${e.year}-13` : e.date;
+const sortList = () => data.schedule.sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+
+// =========================================================
+// LOGIN: password unlocks the encrypted GitHub token
+// =========================================================
+const ENC = '3c9iicKCAZ4aU5pzoMOgtmYCPWo0O+2rTT7hgZFUrxeaSAN6R8USNlNuv6NW4AldOr1tyb/lw+3xqYaQM6Y3mpQaRlV2ViH7OXNPPI9zkVg//zN0pLhnwybTIgDJ42aOBmXEBdmveOv7G3JsuA8Ykhn1iv5ET/r0HXg3/qvK1QzCsMB5WZpPNMU=';   // paste the generated text here (see "First-time setup")
+let TOKEN = sessionStorage.getItem('gh-claudia') || '';
+
+const b64 = b => btoa(String.fromCharCode(...b));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function deriveKey(pw, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function encryptToken(token, pw) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv }, await deriveKey(pw, salt), new TextEncoder().encode(token)));
+  return b64(new Uint8Array([...salt, ...iv, ...ct]));
+}
+async function decryptToken(blob, pw) {
+  const d = unb64(blob);
+  const pt = await crypto.subtle.decrypt(
+    { name: 'AES-GCM', iv: d.slice(16, 28) }, await deriveKey(pw, d.slice(0, 16)), d.slice(28));
+  return new TextDecoder().decode(pt);
+}
+
+if (!ENC) { $('setup').hidden = false; $('unlock').hidden = true; }
+
+$('setupBtn').onclick = async () => {
+  if ($('setupPw').value.length < 12) return toast('Use a longer password (12+ characters).', true);
+  if (!$('setupToken').value.trim()) return toast('Paste your GitHub token first.', true);
+  $('setupOut').value = await encryptToken($('setupToken').value.trim(), $('setupPw').value);
+};
+
+$('unlock').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    TOKEN = await decryptToken(ENC, $('pw').value);
+  } catch { return toast('Wrong password.', true); }
+  sessionStorage.setItem('gh-claudia', TOKEN);
+  $('pw').value = '';
+  await load();
+};
+
+// =========================================================
+// UI HELPERS
+// =========================================================
+function toast(msg, bad) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'show' + (bad ? ' bad' : '');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => t.className = '', 4500);
+}
+function setStatus(ok) {
+  $('status').textContent = ok ? 'Unlocked' : 'Locked';
+  $('status').className = 'pill' + (ok ? ' ok' : '');
+  $('formCard').hidden = !ok;
+  if (ok) $('conn').open = false;
+}
+
+// =========================================================
+// EVENTS
+// =========================================================
+let data = { schedule: [] }, sha = null, editing = null;
+
+async function load() {
+  const r = await fetch(API, { headers: hdr(), cache: 'no-store' });
+  if (!r.ok) {
+    setStatus(false);
+    sessionStorage.removeItem('gh-claudia');
+    TOKEN = '';
+    return toast('Could not load events (error ' + r.status + '). The token may have expired.', true);
+  }
+  const cur = await r.json();
+  sha = cur.sha;
+  const bytes = Uint8Array.from(atob(cur.content.replace(/\n/g, '')), c => c.charCodeAt(0));
+  data = JSON.parse(new TextDecoder().decode(bytes));
+  if (!Array.isArray(data.schedule)) data.schedule = [];
+  sortList();
+  setStatus(true);
+  render();
+}
+
+async function save(message) {
+  sortList();
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2) + '\n')));
+  const r = await fetch(API, {
+    method: 'PUT', headers: hdr(),
+    body: JSON.stringify({ message, content, sha })
+  });
+  if (!r.ok) {
+    toast(r.status === 409 || r.status === 422
+      ? 'The file changed on GitHub, so the list was reloaded. Please try again.'
+      : 'Could not save (error ' + r.status + ').', true);
+    await load();
+    return false;
+  }
+  sha = (await r.json()).content.sha;
+  render();
+  toast('Saved. It will be live in 1–2 minutes.');
+  return true;
+}
+
+function render() {
+  const today = todayStr();
+  const thisYear = +today.slice(0, 4);
+  const isUp = e => e.tba ? e.year >= thisYear : e.date >= today;
+  const pairs = data.schedule.map((e, i) => [e, i]);
+
+  const card = ([e, i], past) => {
+    const badge = e.tba
+      ? `<b>–</b><span>TBA ${esc(e.year)}</span>`
+      : `<b>${esc(e.date.slice(8, 10))}</b><span>${MONTHS[+e.date.slice(5, 7) - 1]} ${esc(e.date.slice(0, 4))}</span>`;
+    const place = [pick(e.venue), pick(e.city)].filter(Boolean).join(', ');
+    return `
+    <div class="ev ${past ? 'past' : ''}">
+      <div class="badge">${badge}</div>
+      <div class="info">
+        <div class="t">${esc(pick(e.title))}${e.tba ? '<span class="tbc">Date TBA</span>' : ''}</div>
+        <div class="m">${esc(place)}${e.time ? ' · ' + esc(e.time) : ''}</div>
+      </div>
+      <div class="acts">
+        <button class="btn ghost small" data-edit="${i}">Edit</button>
+        <button class="btn danger small" data-del="${i}">Delete</button>
+      </div>
+    </div>`;
+  };
+
+  const block = (title, items, past) =>
+    items.length ? `<h2>${title} (${items.length})</h2>` + items.map(p => card(p, past)).join('') : '';
+
+  const up = pairs.filter(([e]) => isUp(e));              // soonest first
+  const past = pairs.filter(([e]) => !isUp(e)).reverse(); // most recent first
+  $('list').innerHTML = block('Upcoming', up, false) + block('Past', past, true)
+    || '<p class="empty">No events yet.</p>';
+}
+
+// ----- language tabs -----
+function showLang(l) {
+  document.querySelectorAll('.langtabs button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+  document.querySelectorAll('.lp').forEach(p => p.hidden = p.dataset.lang !== l);
+  $('langHint').hidden = l === 'en';
+}
+document.querySelector('.langtabs').onclick = e => { if (e.target.dataset.lang) showLang(e.target.dataset.lang); };
+
+// ----- TBA toggle -----
+function toggleTBA() {
+  const t = $('tba').checked;
+  $('dateWrap').hidden = t;
+  $('yearWrap').hidden = !t;
+  $('date').required = !t;
+  $('year').required = t;
+  if (t && !$('year').value) $('year').value = new Date().getFullYear();
+}
+$('tba').onchange = toggleTBA;
+
+function resetForm() {
+  editing = null;
+  $('f').reset();
+  toggleTBA();
+  showLang('en');
+  $('formTitle').textContent = 'Add concert';
+  $('cancel').hidden = true;
+}
+$('cancel').onclick = resetForm;
+
+function startEdit(i) {
+  const ev = data.schedule[i], f = $('f');
+  f.reset();
+  editing = i;
+  f.tba.checked = !!ev.tba;
+  toggleTBA();
+  if (ev.tba) f.year.value = ev.year; else f.date.value = ev.date;
+  f.time.value = ev.time || '';
+  FIELDS.forEach(k => LANGS.forEach(l => {
+    f[k + '_' + l].value = (ev[k] && ev[k][l]) || '';
+  }));
+  showLang('en');
+  $('formTitle').textContent = 'Edit concert';
+  $('cancel').hidden = false;
+  $('formCard').scrollIntoView({ behavior: 'smooth' });
+}
+
+$('list').onclick = async e => {
+  if (e.target.dataset.edit !== undefined) startEdit(+e.target.dataset.edit);
+  if (e.target.dataset.del !== undefined) {
+    const i = +e.target.dataset.del;
+    if (!confirm(`Delete "${pick(data.schedule[i].title)}"?`)) return;
+    const [gone] = data.schedule.splice(i, 1);
+    if (await save('Remove concert: ' + pick(gone.title))) resetForm();
+  }
+};
+
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const tba = !!d.tba;
+
+  if (!d.title_en.trim() || !d.venue_en.trim()) {
+    showLang('en');
+    return toast('Please fill in the English title and venue.', true);
+  }
+
+  // blank ES / DE fields are copied from English
+  const tri = k => {
+    const en = d[k + '_en'].trim();
+    return { es: d[k + '_es'].trim() || en, en, de: d[k + '_de'].trim() || en };
+  };
+
+  const evento = tba
+    ? { date: '', time: '', tba: true, year: +d.year }
+    : { date: d.date, time: d.time || '' };
+
+  evento.title = tri('title');
+  evento.venue = tri('venue');
+  evento.city = tri('city');
+  evento.country = tri('country');
+  const program = tri('program');
+  if (program.en || program.es || program.de) evento.program = program;
+
+  if (editing === null) data.schedule.push(evento); else data.schedule[editing] = evento;
+  if (await save((editing === null ? 'Add' : 'Edit') + ' concert: ' + evento.title.en)) resetForm();
+};
+
+// Already unlocked in this session? Load straight away.
+if (TOKEN && ENC) load();
+</script>
+</body>
+</html>
