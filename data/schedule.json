@@ -178,9 +178,9 @@
       "date": "2026-12-06",
       "time": "19:00",
       "title": {
-        "es": "Ebenum Duo",
-        "en": "Ebenum Duo",
-        "de": "Ebenum Duo"
+        "es": "Microconciertos de la Caixa",
+        "en": "Microconciertos de la Caixa",
+        "de": "Microconciertos de la Caixa"
       },
       "venue": {
         "es": "Caixaforum Sevilla",
@@ -190,7 +190,7 @@
       "city": {
         "es": "Sevilla",
         "en": "Seville",
-        "de": "Sevilla"
+        "de": "Seville"
       },
       "country": {
         "es": "España",
@@ -198,9 +198,9 @@
         "de": "Spanien"
       },
       "program": {
-        "es": "Música de Beethoven, Debussy, Toldrà, Falla, Lili Boulanger y Dora Pejačević",
-        "en": "Music by Beethoven, Debussy, Toldrà, Falla, Lili Boulanger and Dora Pejačević",
-        "de": "Musik von Beethoven, Debussy, Toldrà, Falla, Lili Boulanger und Dora Pejačević"
+        "es": "Música de Beethoven, Debussy, Toldrà, Falla, Lili Boulanger y Dora Pejačević   —  Con Ebenum Duo",
+        "en": "Music by Beethoven, Debussy, Toldrà, Falla, Lili Boulanger and Dora Pejačević  —  With Ebenum Duo",
+        "de": "Musik von Beethoven, Debussy, Toldrà, Falla, Lili Boulanger und Dora Pejačević   —  Mit Ebenum Duo"
       }
     },
     {
