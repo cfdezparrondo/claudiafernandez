@@ -146,37 +146,6 @@
       }
     },
     {
-      "date": "",
-      "time": "",
-      "tba": true,
-      "year": 2026,
-      "title": {
-        "es": "Duo Albor",
-        "en": "Duo Albor",
-        "de": "Duo Albor"
-      },
-      "venue": {
-        "es": "Sustainability Basel",
-        "en": "Sustainability Basel",
-        "de": "Sustainability Basel"
-      },
-      "city": {
-        "es": "Basel",
-        "en": "Basel",
-        "de": "Basel"
-      },
-      "country": {
-        "es": "Suiza",
-        "en": "Switzerland",
-        "de": "Schweiz"
-      },
-      "program": {
-        "es": "Repertorio por anunciar",
-        "en": "Programme to be announced",
-        "de": "Programm wird noch bekannt gegeben"
-      }
-    },
-    {
       "date": "2026-12-01",
       "time": "12:15",
       "title": {
@@ -261,6 +230,61 @@
         "es": "Música de Beethoven, Debussy, Toldrà, Falla, Lili Boulanger y Dora Pejačević",
         "en": "Music by Beethoven, Debussy, Toldrà, Falla, Lili Boulanger and Dora Pejačević",
         "de": "Musik von Beethoven, Debussy, Toldrà, Falla, Lili Boulanger und Dora Pejačević"
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "time": "",
+      "title": {
+        "es": "teste es",
+        "en": "teste en",
+        "de": "teste de"
+      },
+      "venue": {
+        "es": "espanha",
+        "en": "Espanha",
+        "de": "espanha"
+      },
+      "city": {
+        "es": "",
+        "en": "",
+        "de": ""
+      },
+      "country": {
+        "es": "",
+        "en": "",
+        "de": ""
+      }
+    },
+    {
+      "date": "",
+      "time": "",
+      "tba": true,
+      "year": 2026,
+      "title": {
+        "es": "Duo Albor",
+        "en": "Duo Albor",
+        "de": "Duo Albor"
+      },
+      "venue": {
+        "es": "Sustainability Basel",
+        "en": "Sustainability Basel",
+        "de": "Sustainability Basel"
+      },
+      "city": {
+        "es": "Basel",
+        "en": "Basel",
+        "de": "Basel"
+      },
+      "country": {
+        "es": "Suiza",
+        "en": "Switzerland",
+        "de": "Schweiz"
+      },
+      "program": {
+        "es": "Repertorio por anunciar",
+        "en": "Programme to be announced",
+        "de": "Programm wird noch bekannt gegeben"
       }
     },
     {
