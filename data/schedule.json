@@ -234,35 +234,6 @@
     },
     {
       "date": "2027-02-24",
-      "time": "",
-      "title": {
-        "es": "Duo Albor",
-        "en": "Duo Albor",
-        "de": "Duo Albor"
-      },
-      "venue": {
-        "es": "Sustainability Basel",
-        "en": "Sustainability Basel",
-        "de": "Sustainability Basel"
-      },
-      "city": {
-        "es": "Basel",
-        "en": "Basel",
-        "de": "Basel"
-      },
-      "country": {
-        "es": "Suiza",
-        "en": "Switzerland",
-        "de": "Schweiz"
-      },
-      "program": {
-        "es": "Repertorio por anunciar",
-        "en": "Programme to be announced",
-        "de": "Programm wird noch bekannt gegeben"
-      }
-    },
-    {
-      "date": "2027-02-24",
       "time": "19:30",
       "title": {
         "es": "Sustainability Basel",
