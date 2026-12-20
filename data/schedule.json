@@ -318,6 +318,37 @@
         "en": "Music by Juon, Debussy, Bacewicz, Janáček, Rózycki and Arensky  —  With Javier Escrihuela Gandía",
         "de": "Musik von Juon, Debussy, Bacewicz, Janáček, Rózycki and Arensky  —  Mit Javier Escrihuela Gandía"
       }
+    },
+    {
+      "date": "",
+      "time": "",
+      "tba": true,
+      "year": 2027,
+      "title": {
+        "es": "Juventudes Musicales de Sevilla",
+        "en": "Juventudes Musicales de Sevilla",
+        "de": "Juventudes Musicales de Sevilla"
+      },
+      "venue": {
+        "es": "Por anunciar",
+        "en": "To be announced",
+        "de": "Wird noch bekannt gegeben"
+      },
+      "city": {
+        "es": "Sevilla",
+        "en": "Sevilla",
+        "de": "Seville"
+      },
+      "country": {
+        "es": "España",
+        "en": "Spain",
+        "de": "Spanien"
+      },
+      "program": {
+        "es": "Por concretar  —  Con Ebenum Duo",
+        "en": "To be announced  —  With Ebenum Duo",
+        "de": "Wird noch bekannt gegeben  —  Mit Ebenum Duo"
+      }
     }
   ]
 }
